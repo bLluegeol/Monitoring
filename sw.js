@@ -1,6 +1,6 @@
 /* Lets Ops Monitor open without a connection.
    After you change a file in the repository, raise the number in CACHE. */
-const CACHE = 'ops-monitor-1';
+const CACHE = 'ops-monitor-2';
 const FILES = ['./', 'index.html', 'storage.js', 'fonts.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('ops-monitor-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
